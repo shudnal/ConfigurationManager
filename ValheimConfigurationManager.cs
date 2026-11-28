@@ -231,7 +231,9 @@ namespace ConfigurationManager
                 }
                 _blockedMenu = null;
 
-                if (_pausedGame && _pausedGame == Game.instance && !Menu.IsActive() && Game.IsPaused())
+                if (_pausedGame && _pausedGame == Game.instance &&
+                    (!Menu.instance || !Menu.instance.m_root.gameObject.activeSelf) &&
+                    Game.IsPaused())
                     Game.Unpause();
                 _pausedGame = null;
             }
